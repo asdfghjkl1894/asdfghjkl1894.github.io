@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ZQRNB · 个人开发页</title>
+<meta name="description" content="ZQRNB 的个人开发页：Android 模块、Python 工具与自研 App。">
+<meta name="theme-color" content="#0a0b0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='bold' fill='%2338e8a0' text-anchor='middle'%3E%3E_%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0b0e;--pn:rgba(255,255,255,.035);--ln:rgba(255,255,255,.08);--ln2:rgba(255,255,255,.16);--tx:#e8eaed;--mu:#8b929e;--dm:#5c636e;--gr:#38e8a0;--bl:#7dd3fc;--am:#fbbf24;--rd:#f87171}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 20%,transparent 75%)}
+body:after{content:"";position:fixed;top:-30%;left:50%;transform:translateX(-50%);width:min(1100px,140vw);height:70vh;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(56,232,160,.1),transparent 62%);filter:blur(20px)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:60px 0 36px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.logo{width:42px;height:42px;flex:none;border-radius:11px;background:linear-gradient(145deg,#152018,#0d1512);border:1px solid rgba(56,232,160,.34);display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:15px;font-weight:700;color:var(--gr);box-shadow:0 0 22px rgba(56,232,160,.14) inset}
+.bn{font-size:15px;font-weight:650;letter-spacing:.4px}
+.bs{font-size:11.5px;color:var(--dm);font-family:ui-monospace,monospace}
+h1{font-size:clamp(30px,7.2vw,50px);line-height:1.16;letter-spacing:-.02em;margin:0 0 18px;font-weight:750}
+h1 .acc{background:linear-gradient(100deg,var(--gr),var(--bl));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--mu);font-size:clamp(14.5px,3.6vw,16.5px);max-width:640px;margin:0 0 26px}
+.stats{display:flex;flex-wrap:wrap;gap:10px}
+.stat{display:flex;align-items:baseline;gap:7px;border:1px solid var(--ln);background:var(--pn);padding:7px 13px;border-radius:9px;font-family:ui-monospace,monospace;font-size:12.5px;color:var(--mu)}
+.stat b{color:var(--tx);font-size:16px;font-weight:700}
+.bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:14px 0;margin:8px 0 24px;background:linear-gradient(var(--bg) 62%,rgba(10,11,14,.86) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.bar::-webkit-scrollbar{display:none}
+.pill{flex:none;cursor:pointer;border:1px solid var(--ln);background:transparent;color:var(--mu);padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:500;transition:.18s;white-space:nowrap;font-family:inherit}
+.pill:hover{color:var(--tx);border-color:var(--ln2)}
+.pill.on{color:#04150e;font-weight:650;background:linear-gradient(135deg,var(--gr),#2fd18f);border-color:transparent;box-shadow:0 4px 18px rgba(56,232,160,.26)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;padding-bottom:12px}
+.card{position:relative;display:flex;flex-direction:column;background:linear-gradient(170deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--ln);border-radius:14px;padding:18px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-3px);border-color:rgba(56,232,160,.36);box-shadow:0 14px 34px rgba(0,0,0,.46)}
+.ct{display:flex;align-items:flex-start;gap:12px;margin-bottom:12px}
+.ico{width:40px;height:40px;flex:none;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;border:1px solid var(--ln);background:rgba(255,255,255,.04)}
+.tt{min-width:0;flex:1}
+.nm{font-size:15.5px;font-weight:650;margin:1px 0 3px;line-height:1.35}
+.mt{font-family:ui-monospace,monospace;font-size:11px;color:var(--dm)}
+.ds{color:var(--mu);font-size:13.2px;line-height:1.65;margin:0 0 14px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--mu);border:1px solid var(--ln);padding:2px 7px;border-radius:5px}
+.bd{position:absolute;top:14px;right:14px;font-family:ui-monospace,monospace;font-size:10px;padding:2px 7px;border-radius:5px}
+.b-app{color:#04150e;background:var(--gr)}
+.b-mod{color:#1a1200;background:var(--am)}
+.b-py{color:#04202b;background:var(--bl)}
+.empty{grid-column:1/-1;text-align:center;color:var(--dm);padding:70px 0;font-family:ui-monospace,monospace;font-size:13px}
+.mask{position:fixed;inset:0;z-index:60;display:none;background:rgba(4,6,8,.78);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);padding:20px;overflow-y:auto}
+.mask.on{display:flex;align-items:center;justify-content:center}
+.modal{width:100%;max-width:520px;background:#0f1116;border:1px solid var(--ln2);border-radius:18px;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.modal h3{margin:0 0 4px;font-size:19px}
+.mt2{margin-bottom:16px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--ln);font-size:13px}
+.kv span:first-child{color:var(--dm);flex:none}
+.kv span:last-child{text-align:right}
+.note{margin-top:16px;padding:11px 13px;border-radius:9px;font-size:12.5px;color:var(--am);background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.2)}
+.btn{margin-top:14px;width:100%;padding:11px;border-radius:10px;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid var(--ln2);color:var(--tx);font-size:14px;font-family:inherit}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn.pri{background:linear-gradient(135deg,var(--gr),#2fd18f);color:#04150e;border:none;font-weight:650}
+.btn.dgr{color:var(--rd);border-color:rgba(248,113,113,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+footer{margin-top:56px;padding:26px 0 42px;border-top:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.fl{font-family:ui-monospace,monospace;font-size:12px;color:var(--dm);cursor:default;user-select:none}
+.fl b{color:var(--mu)}
+.fr{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--dm)}
+.adm{position:fixed;inset:0;z-index:90;display:none;background:#0a0b0e}
+.adm.on{display:flex;flex-direction:column}
+.at{flex:none;display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--ln);background:#0d0f13}
+.at h2{margin:0;font-size:15px;flex:1}
+.ab{flex:1;overflow-y:auto;padding:18px;max-width:900px;width:100%;margin:0 auto}
+.row{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--ln);border-radius:11px;background:var(--pn);margin-bottom:9px}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-size:14px}
+.row .t small{color:var(--dm);font-family:ui-monospace,monospace;font-size:10.5px}
+.mini{flex:none;padding:6px 11px;font-size:12.5px;border-radius:8px;cursor:pointer;background:rgba(255,255,255,.07);border:1px solid var(--ln2);color:var(--tx);font-family:inherit}
+.mini.del{color:var(--rd);border-color:rgba(248,113,113,.28)}
+.fd{margin-bottom:12px}
+.fd label{display:block;font-size:12px;color:var(--mu);margin-bottom:5px;font-family:ui-monospace,monospace}
+.fd input,.fd textarea,.fd select{width:100%;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid var(--ln);color:var(--tx);font-size:14px;font-family:inherit}
+.fd textarea{min-height:72px;resize:vertical;line-height:1.6}
+.fd input:focus,.fd textarea:focus{outline:none;border-color:rgba(56,232,160,.5)}
+.sect{margin:24px 0 12px;font-size:12px;letter-spacing:.6px;color:var(--dm);font-family:ui-monospace,monospace;text-transform:uppercase}
+.hint{font-size:12px;color:var(--dm);line-height:1.65;margin:8px 0 0}
+.hint.warn{color:var(--am)}
+.hint.ok{color:var(--gr)}
+.hint.err{color:var(--rd)}
+@media(max-width:560px){.wrap{padding:0 16px}.hero{padding:42px 0 28px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:15px}.mask{padding:14px;align-items:flex-start;padding-top:40px}.modal{padding:20px}.ab{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="brand"><div class="logo">&gt;_</div><div><div class="bn" id="p-brand">ZQRNB</div><div class="bs" id="p-site">zqrnb.top</div></div></div>
+  <h1><span id="p-t1">自己动手写的</span><br><span class="acc" id="p-t2">模块、插件和软件</span></h1>
+  <p class="lead" id="p-lead"></p>
+  <div class="stats">
+    <div class="stat"><b id="s-total">0</b> 个作品</div>
+    <div class="stat"><b id="s-mod">0</b> 模块</div>
+    <div class="stat"><b id="s-py">0</b> Python</div>
+    <div class="stat"><b id="s-app">0</b> 应用</div>
+  </div>
+</header>
+<nav class="bar" id="bar">
+  <button class="pill on" data-f="all">全部</button>
+  <button class="pill" data-f="mod">Android 模块</button>
+  <button class="pill" data-f="py">Python 工具</button>
+  <button class="pill" data-f="app">应用</button>
+</nav>
+<main class="grid" id="grid"><div class="empty">加载中…</div></main>
+<footer>
+  <div class="fl" id="foot"><b>ZQRNB</b> · 个人开发页</div>
+  <div class="fr" id="footr">Android · Python · Self-built</div>
+</footer>
+</div>
+<div class="mask" id="mask"><div class="modal" id="modal"></div></div>
+<div class="adm" id="adm">
+  <div class="at"><h2>⚙ 内容管理</h2><button class="mini" id="adm-close">退出</button></div>
+  <div class="ab" id="adm-body"></div>
+</div>
+<script>
+(function(){
+"use strict";
+var PWD="20171031",LS_D="zqrnb_data_v1",LS_C="zqrnb_gh_cfg";
+var DEF={owner:"asdfghjkl1894",repo:"asdfghjkl1894.github.io",branch:"main"};
+var FB={profile:{brand:"ZQRNB",site:"zqrnb.top",title1:"自己动手写的",title2:"模块、插件和软件",lead:"Android 侧的 KernelSU / Magisk 模块，Python 侧的 adb 工具，还有自己编的 App。",footer:"Android · Python · Self-built"},items:[]};
+var DATA=null,F="all";
+var LB={app:"应用",mod:"模块",py:"Python"},BD={app:"b-app",mod:"b-mod",py:"b-py"};
+function $(i){return document.getElementById(i)}
+function E(s){return String(s==null?"":s).replace(/[&<>"']/g,function(m){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]})}
+function uid(){return "i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+function loadLocal(){try{var r=localStorage.getItem(LS_D);if(r){var d=JSON.parse(r);if(d&&d.items)return d}}catch(e){}return null}
+function loadData(){
+  var l=loadLocal();
+  if(l){DATA=l;paint();render();renderAdm();return}
+  fetch("./data.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){DATA=(d&&d.items)?d:JSON.parse(JSON.stringify(FB));paint();render();renderAdm()}).catch(function(){DATA=JSON.parse(JSON.stringify(FB));paint();render();renderAdm()})
+}
+function paint(){
+  var p=(DATA&&DATA.profile)||{};
+  $("p-brand").textContent=p.brand||"ZQRNB";$("p-site").textContent=p.site||"";
+  $("p-t1").textContent=p.title1||"";$("p-t2").textContent=p.title2||"";
+  $("p-lead").textContent=p.lead||"";$("footr").textContent=p.footer||"";
+  document.title=(p.brand||"ZQRNB")+" · 个人开发页";
+}
+function counts(){
+  var c={total:DATA.items.length,mod:0,py:0,app:0};
+  DATA.items.forEach(function(d){if(c[d.type]!=null)c[d.type]++});
+  $("s-total").textContent=c.total;$("s-mod").textContent=c.mod;$("s-py").textContent=c.py;$("s-app").textContent=c.app;
+}
+function card(d){
+  var t=(d.tags||[]).map(function(x){return '<span class="tag">'+E(x)+"</span>"}).join("");
+  return '<article class="card" data-id="'+E(d.id)+'"><span class="bd '+(BD[d.type]||"b-mod")+'">'+(LB[d.type]||"其他")+"</span>"+
+  '<div class="ct"><div class="ico">'+(d.icon||"◆")+'</div><div class="tt"><div class="nm">'+E(d.name)+'</div><div class="mt">'+E(d.ver||"")+"</div></div></div>"+
+  '<p class="ds">'+E(d.desc)+'</p><div class="tags">'+t+"</div></article>";
+}
+function render(){
+  if(!DATA)return;counts();
+  var l=F==="all"?DATA.items:DATA.items.filter(function(d){return d.type===F});
+  $("grid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">这分类下面暂时是空的</div>';
+}
+function detail(id){
+  var d=DATA.items.filter(function(x){return x.id===id})[0];if(!d)return;
+  $("modal").innerHTML="<h3>"+E(d.name)+'</h3><div class="mt mt2">'+E(d.ver||"")+" · "+(LB[d.type]||"其他")+"</div>"+
+  '<p class="ds">'+E(d.desc)+"</p>"+
+  '<div class="kv"><span>技术栈</span><span>'+E(d.stack||"—")+"</span></div>"+
+  '<div class="kv"><span>标签</span><span>'+E((d.tags||[]).join(" · ")||"—")+"</span></div>"+
+  '<div class="kv"><span>状态</span><span>'+E(d.status||"—")+"</span></div>"+
+  '<div class="note">目前只做展示，下载入口等文件传上来再开。</div>'+
+  '<button class="btn" id="cl">关闭</button>';
+  $("mask").classList.add("on");document.body.style.overflow="hidden";
+  $("cl").onclick=close;
+}
+function close(){$("mask").classList.remove("on");document.body.style.overflow=""}
+var tap=0,tm=null;
+function secret(){tap++;clearTimeout(tm);tm=setTimeout(function(){tap=0},1400);if(tap>=5){tap=0;askPwd()}}
+function askPwd(){
+  $("modal").innerHTML="<h3>管理员验证</h3><div class=\"mt mt2\">输入管理密码后可编辑内容</div>"+
+  '<div class="fd"><label>密码</label><input type="password" id="pw" inputmode="numeric" autocomplete="off"></div>'+
+  '<div class="hint err" id="pm"></div><button class="btn pri" id="pok">验证</button><button class="btn" id="pc">取消</button>';
+  $("mask").classList.add("on");document.body.style.overflow="hidden";
+  var i=$("pw");i.focus();
+  function go(){
+    if(i.value===PWD){close();openAdm()}
+    else{$("pm").textContent="密码不对";i.value="";i.focus()}
+  }
+  $("pok").onclick=go;i.addEventListener("keydown",function(e){if(e.key==="Enter")go()});$("pc").onclick=close;
+}
+function openAdm(){$("adm").classList.add("on");document.body.style.overflow="hidden";renderAdm()}
+function closeAdm(){$("adm").classList.remove("on");document.body.style.overflow=""}
+function msg(t,c){var e=$("am");if(e){e.textContent=t;e.className="hint "+(c||"")}}
+function cfg(){
+  var o={owner:DEF.owner,repo:DEF.repo,branch:DEF.branch,token:""};
+  try{var r=localStorage.getItem(LS_C);if(r){var j=JSON.parse(r);o.owner=j.owner||o.owner;o.repo=j.repo||o.repo;o.branch=j.branch||o.branch;o.token=j.token||""}}catch(e){}
+  return o;
+}
+function renderAdm(){
+  if(!DATA)return;
+  var rows=DATA.items.map(function(d){
+    return '<div class="row" data-id="'+E(d.id)+'"><div class="ico" style="width:32px;height:32px;font-size:15px">'+(d.icon||"◆")+'</div>'+
+    '<div class="t"><b>'+E(d.name)+"</b><small>"+(LB[d.type]||"?")+" · "+E(d.ver||"")+"</small></div>"+
+    '<button class="mini" data-a="e">编辑</button><button class="mini del" data-a="d">删</button></div>';
+  }).join("");
+  var c=cfg();
+  $("adm-body").innerHTML=
+  '<div class="sect">站点信息</div>'+
+  '<div class="fd"><label>站点名</label><input id="e1" value="'+E(DATA.profile.brand||"")+'"></div>'+
+  '<div class="fd"><label>副标题</label><input id="e2" value="'+E(DATA.profile.site||"")+'"></div>'+
+  '<div class="fd"><label>大标题 第一行</label><input id="e3" value="'+E(DATA.profile.title1||"")+'"></div>'+
+  '<div class="fd"><label>大标题 第二行</label><input id="e4" value="'+E(DATA.profile.title2||"")+'"></div>'+
+  '<div class="fd"><label>简介</label><textarea id="e5">'+E(DATA.profile.lead||"")+"</textarea></div>"+
+  '<button class="btn" id="sv-p">保存站点信息</button>'+
+  '<div class="sect">作品（'+DATA.items.length+'）</div>'+rows+
+  '<button class="btn pri" id="add">+ 新增作品</button>'+
+  '<div class="sect">保存与发布</div>'+
+  '<p class="hint">改动先存这台设备，刷新不丢但别人看不到。要让所有人看到，点下面同步到 GitHub。</p>'+
+  '<button class="btn" id="sv-l">保存到本机</button>'+
+  '<button class="btn pri" id="sync">同步到 GitHub</button>'+
+  '<button class="btn dgr" id="rst">清除本机改动</button>'+
+  '<div class="hint" id="am"></div>'+
+  '<div class="sect">GitHub 凭据</div>'+
+  '<div class="fd"><label>所有者</label><input id="c1" value="'+E(c.owner)+'"></div>'+
+  '<div class="fd"><label>仓库</label><input id="c2" value="'+E(c.repo)+'"></div>'+
+  '<div class="fd"><label>分支</label><input id="c3" value="'+E(c.branch)+'"></div>'+
+  '<div class="fd"><label>令牌（Fine-grained PAT，Contents 读写）</label><input id="c4" type="password" placeholder="'+(c.token?"已保存，留空不改":"github_pat_...")+'"></div>'+
+  '<button class="btn" id="sv-c">保存凭据</button>'+
+  '<p class="hint warn">令牌只存本机浏览器。它等于这个仓库的写权限，别在公共电脑上填。</p>'+
+  '<p class="hint">管理密码写在前端代码里，F12 能看到。它只防手滑，真正的钥匙是上面的令牌。</p>';
+  $("adm-close").onclick=closeAdm;
+  $("sv-p").onclick=function(){
+    DATA.profile.brand=$("e1").value.trim()||"ZQRNB";DATA.profile.site=$("e2").value.trim();
+    DATA.profile.title1=$("e3").value;DATA.profile.title2=$("e4").value;DATA.profile.lead=$("e5").value;
+    paint();render();msg("站点信息已更新（未同步）","ok");
+  };
+  $("add").onclick=function(){editor(null)};
+  Array.prototype.forEach.call(document.querySelectorAll("#adm-body .row"),function(r){
+    var id=r.getAttribute("data-id");
+    r.querySelector('[data-a="e"]').onclick=function(){editor(id)};
+    r.querySelector('[data-a="d"]').onclick=function(){
+      if(!confirm("删除这个条目？"))return;
+      DATA.items=DATA.items.filter(function(x){return x.id!==id});save();render();renderAdm();msg("已删除（未同步）","ok");
+    };
+  });
+  $("sv-l").onclick=function(){save();msg("已存到本机。别人还看不到。","ok")};
+  $("sync").onclick=function(){push()};
+  $("rst").onclick=function(){if(!confirm("清除本机改动，重新拉线上数据？"))return;localStorage.removeItem(LS_D);location.reload()};
+  $("sv-c").onclick=function(){
+    var t=$("c4").value.trim(),cur=cfg();
+    localStorage.setItem(LS_C,JSON.stringify({owner:$("c1").value.trim()||DEF.owner,repo:$("c2").value.trim()||DEF.repo,branch:$("c3").value.trim()||DEF.branch,token:t||cur.token}));
+    $("c4").value="";msg("凭据已保存到本机","ok");
+  };
+}
+function editor(id){
+  var d=id?DATA.items.filter(function(x){return x.id===id})[0]:null;
+  var c=d||{type:"mod",icon:"◆",name:"",ver:"",desc:"",tags:[],stack:"",status:"内部版本，暂未公开下载"};
+  $("modal").innerHTML="<h3>"+(id?"编辑作品":"新增作品")+"</h3>"+
+  '<div class="fd"><label>名称</label><input id="f1" value="'+E(c.name)+'"></div>'+
+  '<div class="fd"><label>分类</label><select id="f2">'+
+  '<option value="mod"'+(c.type==="mod"?" selected":"")+'>Android 模块</option>'+
+  '<option value="py"'+(c.type==="py"?" selected":"")+'>Python 工具</option>'+
+  '<option value="app"'+(c.type==="app"?" selected":"")+'>应用</option></select></div>'+
+  '<div class="fd"><label>版本 / 标识</label><input id="f3" value="'+E(c.ver||"")+'"></div>'+
+  '<div class="fd"><label>图标（一个 emoji）</label><input id="f4" value="'+E(c.icon||"")+'"></div>'+
+  '<div class="fd"><label>描述</label><textarea id="f5">'+E(c.desc||"")+"</textarea></div>"+
+  '<div class="fd"><label>标签（英文逗号分隔）</label><input id="f6" value="'+E((c.tags||[]).join(","))+'"></div>'+
+  '<div class="fd"><label>技术栈</label><input id="f7" value="'+E(c.stack||"")+'"></div>'+
+  '<div class="fd"><label>状态</label><input id="f8" value="'+E(c.status||"")+'"></div>'+
+  '<button class="btn pri" id="fok">保存</button><button class="btn" id="fc">取消</button>';
+  $("mask").classList.add("on");document.body.style.overflow="hidden";
+  $("fc").onclick=close;
+  $("fok").onclick=function(){
+    var n=$("f1").value.trim();if(!n){alert("名称不能为空");return}
+    var o={id:id||uid(),type:$("f2").value,name:n,ver:$("f3").value.trim(),icon:$("f4").value.trim()||"◆",
+      desc:$("f5").value.trim(),tags:$("f6").value.split(",").map(function(s){return s.trim()}).filter(Boolean),
+      stack:$("f7").value.trim(),status:$("f8").value.trim()};
+    if(id){DATA.items=DATA.items.map(function(x){return x.id===id?o:x})}else{DATA.items.unshift(o)}
+    save();close();render();renderAdm();msg("已存到本机，要上线点同步。","ok");
+  };
+}
+function save(){try{localStorage.setItem(LS_D,JSON.stringify(DATA))}catch(e){alert("存储失败："+e.message)}}
+function b64(s){
+  var b=new TextEncoder().encode(s),bin="";
+  for(var i=0;i<b.length;i++)bin+=String.fromCharCode(b[i]);
+  return btoa(bin);
+}
+function push(){
+  var c=cfg();
+  if(!c.token){msg("先填令牌并保存凭据","err");return}
+  var api="https://api.github.com/repos/"+encodeURIComponent(c.owner)+"/"+encodeURIComponent(c.repo)+"/contents/data.json";
+  var h={"Authorization":"Bearer "+c.token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+  msg("正在读取远端…","");$("sync").disabled=true;
+  fetch(api+"?ref="+encodeURIComponent(c.branch),{headers:h})
+  .then(function(r){return r.ok?r.json():null})
+  .then(function(rm){
+    var p={message:"admin: update data.json",content:b64(JSON.stringify(DATA,null,2)),branch:c.branch};
+    if(rm&&rm.sha)p.sha=rm.sha;
+    var h2={};for(var k in h)h2[k]=h[k];h2["Content-Type"]="application/json";
+    return fetch(api,{method:"PUT",headers:h2,body:JSON.stringify(p)});
+  })
+  .then(function(r){
+    if(!r.ok)return r.json().then(function(j){throw new Error((j&&j.message)||("HTTP "+r.status))});
+    save();msg("已提交到 GitHub，Pages 十几秒后重新部署。","ok");$("sync").disabled=false;
+  })
+  .catch(function(e){msg("提交失败："+e.message,"err");$("sync").disabled=false});
+}
+$("grid").addEventListener("click",function(e){var c=e.target.closest(".card");if(c)detail(c.getAttribute("data-id"))});
+$("bar").addEventListener("click",function(e){
+  var b=e.target.closest(".pill");if(!b)return;
+  Array.prototype.forEach.call($("bar").children,function(x){x.classList.remove("on")});
+  b.classList.add("on");F=b.getAttribute("data-f");render();
+});
+$("mask").addEventListener("click",function(e){if(e.target===$("mask"))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){close();closeAdm()}});
+$("foot").addEventListener("click",secret);
+loadData();
+})();
+</script>
+</body>
+</html>

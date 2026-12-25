@@ -1,0 +1,100 @@
+{
+  "profile": {
+    "brand": "ZQRNB",
+    "site": "zqrnb.top",
+    "title1": "自己动手写的",
+    "title2": "模块、插件和软件",
+    "lead": "Android 侧的 KernelSU / Magisk 模块，Python 侧的 adb 工具，还有自己编的 App。能跑通的才放上来。",
+    "footer": "Android · Python · Self-built"
+  },
+  "items": [
+    {
+      "id": "universalroot",
+      "type": "app",
+      "name": "万能root",
+      "ver": "v1.3",
+      "icon": "\ud83d\udee1\ufe0f",
+      "desc": "自己编的 Android App。ROOT 控制台走真 su 执行，模块状态读真值不造假；顺手做了按机型匹配的隐藏方案检索。",
+      "tags": ["Android", "Root", "KernelSU", "Java"],
+      "stack": "Java · aapt2/d8/apksigner 自建构建链",
+      "status": "内部版本，暂未公开下载"
+    },
+    {
+      "id": "yuehong",
+      "type": "mod",
+      "name": "月虹一键隐藏模块",
+      "ver": "v5.6.0 · MuMu 改造版",
+      "icon": "\ud83c\udf19",
+      "desc": "一键收拾 root 痕迹的模块，针对 MuMu 模拟器做了适配改造。开机自启、状态可查。",
+      "tags": ["Magisk", "KernelSU", "隐藏"],
+      "stack": "Shell · module.prop · post-fs-data",
+      "status": "内部版本，暂未公开下载"
+    },
+    {
+      "id": "filebridge",
+      "type": "mod",
+      "name": "文件引导桥",
+      "ver": "内部版",
+      "icon": "\ud83d\udcc2",
+      "desc": "把电脑侧的文件按自定义路径引导到手机上，配对过的设备或数据线连接都能走，不用在电脑上常驻脚本。",
+      "tags": ["KernelSU", "文件传输", "ADB"],
+      "stack": "Shell · KernelSU service",
+      "status": "内部版本，暂未公开下载"
+    },
+    {
+      "id": "binderbridge",
+      "type": "mod",
+      "name": "BinderBridge Socket Service",
+      "ver": "8 KB dex",
+      "icon": "\ud83d\udd0c",
+      "desc": "纯反射写的 Java binder 桥，行协议应答。开机自启，带 20 秒看门狗和 flock 单实例锁，杀进程会自己爬起来。",
+      "tags": ["Java", "Binder", "常驻", "Socket"],
+      "stack": "Java 反射 · r8/d8 · 无 android.jar 依赖",
+      "status": "内部版本，暂未公开下载"
+    },
+    {
+      "id": "brickrescue",
+      "type": "mod",
+      "name": "Automatic_brick_rescue",
+      "ver": "内部版",
+      "icon": "\ud83e\uddf1",
+      "desc": "变砖自救援模块，异常状态下尽力把系统拉回来，配合其他模块一起用。",
+      "tags": ["KernelSU", "救援", "稳定性"],
+      "stack": "Shell · 开机钩子",
+      "status": "内部版本，暂未公开下载"
+    },
+    {
+      "id": "adb100",
+      "type": "py",
+      "name": "Python ADB 指令大全",
+      "ver": "100 条",
+      "icon": "\ud83d\udc0d",
+      "desc": "一百条纯 Python 调 adb 的写法，import 就能用。覆盖设备连接、截图、应用管理、shell 执行、文件收发。",
+      "tags": ["Python", "ADB", "脚本"],
+      "stack": "Python 3 · subprocess / adbutils",
+      "status": "内部版本，暂未公开下载"
+    },
+    {
+      "id": "adbsheet",
+      "type": "py",
+      "name": "adb 命令速查",
+      "ver": "速查表",
+      "icon": "\ud83d\udccb",
+      "desc": "日常 adb 命令的 Python 封装速查，按场景分组：连接、装包、抓图、改属性、看日志。",
+      "tags": ["Python", "ADB", "速查"],
+      "stack": "Python 3",
+      "status": "内部版本，暂未公开下载"
+    },
+    {
+      "id": "mumuauto",
+      "type": "py",
+      "name": "MuMu 自动化脚本",
+      "ver": "内部版",
+      "icon": "\ud83c\udfae",
+      "desc": "MuMu 模拟器的连接、截图、UI 定位与批量操作封装，省掉每次手敲一长串 adb 参数的麻烦。",
+      "tags": ["Python", "MuMu", "自动化"],
+      "stack": "Python 3 · uiautomator dump",
+      "status": "内部版本，暂未公开下载"
+    }
+  ]
+}
